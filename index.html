@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Black Dragon Store</title>
+<style>
+:root{--bg:#f1f5fb;--card:#ffffff;--primary:#2563eb;--primary-light:#3b82f6;--cyan:#0ea5e9;--text:#0f172a;--muted:#64ml748b;--border:#dbeafe;--danger:#ef4444;--warn:#f59e0b;--success:#10b981}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',sans-serif}
+body{background:var(--bg);color:var(--text);max-width:520px;margin:0 auto;padding:12px 12px 30px;min-height:100vh}
+
+/* TOP HEADER */
+.top-bar{background:var(--card);border-radius:16px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 12px rgba(37,99,235,.07);margin-bottom:12px;position:sticky;top:8px;z-index:50}
+.menu-circle{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;border:none;font-size:19px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 3px 10px rgba(37,99,235,.3)}
+.brand-center{display:flex;align-items:center;gap:8px;cursor:pointer}
+.brand-logo{width:34px;height:34px;border-radius:10px;background:#eff6ff;border:1.5px solid #93c5fd;display:flex;align-items:center;justify-content:center;font-size:18px;overflow:hidden}
+.brand-logo img{width:100%;height:100%;object-fit:cover}
+.brand-title{font-size:17px;font-weight:800;color:#1d4ed8}
+.prof-circle{width:40px;height:40px;border-radius:50%;background:#eff6ff;border:1.5px solid #bfdbfe;color:#1d4ed8;display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;overflow:hidden}
+.prof-circle img{width:100%;height:100%;object-fit:cover}
+
+/* TOP SEARCH & FOLLOW STRIP */
+.search-wrap{position:relative;margin-bottom:10px}
+.search-inp{width:100%;padding:10px 14px;background:#fff;border:1.5px solid #dbeafe;border-radius:14px;color:var(--text);font-size:13px;outline:none}
+.search-inp:focus{border-color:var(--primary)}
+.search-drop{position:absolute;top:44px;left:0;right:0;background:#fff;border:1.5px solid #93c5fd;border-radius:14px;z-index:99;max-height:240px;overflow-y:auto;box-shadow:0 10px 25px rgba(15,23,42,.15)}
+.s-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid #f1f5f9;cursor:pointer}
+.s-av{width:36px;height:36px;border-radius:50%;background:#eff6ff;border:1.5px solid #93c5fd;display:flex;align-items:center;justify-content:center;font-size:16px;overflow:hidden;flex-shrink:0}
+.s-av img{width:100%;height:100%;object-fit:cover}
+.follow-strip{display:flex;gap:10px;overflow-x:auto;padding:8px 10px;background:#fff;border-radius:14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(37,99,235,.05)}
+.f-bubble{text-align:center;cursor:pointer;flex-shrink:0;width:60px}
+.f-bubble .av{width:46px;height:46px;border-radius:50%;border:2px solid var(--primary);margin:0 auto 4px;display:flex;align-items:center;justify-content:center;font-size:18px;background:#eff6ff;overflow:hidden}
+.f-bubble .av img{width:100%;height:100%;object-fit:cover}
+.f-bubble span{display:block;font-size:10.5px;color:#1e40af;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ACTION CARDS */
+.action-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.act-card-left{background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;border-radius:16px;padding:14px 12px;display:flex;align-items:center;gap:10px;cursor:pointer;box-shadow:0 4px 14px rgba(37,99,235,.25)}
+.act-card-right{background:linear-gradient(135deg,#0ea5e9,#0284c7);color:#fff;border-radius:16px;padding:14px 12px;display:flex;align-items:center;gap:10px;cursor:pointer;box-shadow:0 4px 14px rgba(14,165,233,.25)}
+.act-icon-box{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.act-card-title{font-size:13px;font-weight:700;line-height:1.3}
+.act-card-sub{font-size:11px;opacity:.9;margin-top:2px}
+
+/* BALANCE CARD */
+.bal-card{background:linear-gradient(135deg,#ffffff,#eff6ff);border:1.5px solid #dbeafe;border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 3px 14px rgba(37,99,235,.06);position:relative;overflow:hidden}
+.bal-top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.bal-av{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#3b82f6,#2563eb);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;overflow:hidden;flex-shrink:0}
+.bal-av img{width:100%;height:100%;object-fit:cover}
+.bal-badge-row{display:flex;align-items:center;gap:6px;margin-bottom:12px}
+.badge-star{background:#e0e7ff;color:#1d4ed8;font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px}
+.badge-off{background:linear-gradient(135deg,#3b82f6,#0ea5e9);color:#fff;font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px}
+.bal-amt{font-size:26px;font-weight:800;color:#1e3a8a;margin-top:2px}
+
+/* MAIN CARDS, PILLS & CUSTOM DROPDOWN MENU */
+.w-card{background:var(--card);border-radius:18px;padding:15px;margin-bottom:12px;box-shadow:0 3px 14px rgba(15,23,42,.05);border:1px solid #e2e8f0}
+.cat-pills{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}
+.pill-btn{padding:7px 13px;border-radius:22px;border:1.5px solid #e2e8f0;background:#fff;color:#334155;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.pill-btn.active{background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;border-color:#2563eb;box-shadow:0 3px 10px rgba(37,99,235,.25)}
+.cat-ico{width:22px;height:22px;border-radius:6px;object-fit:cover;display:inline-block;vertical-align:middle;flex-shrink:0}
+.in-grp{margin-bottom:12px}
+.in-grp label{display:block;font-size:13px;font-weight:700;color:#1e293b;margin-bottom:6px}
+input,select,textarea{width:100%;padding:12px 13px;background:#f1f5f9;border:1.5px solid #cbd5e1;border-radius:12px;color:#0f172a;font-size:13.5px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#2563eb;background:#fff}
+.c-sel-wrap{position:relative}
+.c-sel-btn{width:100%;padding:12px 14px;background:#fff;border:1.5px solid #93c5fd;border-radius:12px;color:#0f172a;font-size:13.5px;font-weight:700;display:flex;justify-content:space-between;align-items:center;cursor:pointer;text-align:left}
+.c-sel-val{display:flex;align-items:center;gap:8px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.c-sel-menu{position:absolute;top:calc(100% + 6px);left:0;right:0;background:#fff;border:1.5px solid #bfdbfe;border-radius:14px;box-shadow:0 10px 28px rgba(15,23,42,.15);max-height:245px;overflow-y:auto;z-index:80;padding:5px}
+.c-sel-opt{padding:11px 12px;border-radius:10px;font-size:13.5px;font-weight:600;color:#1e293b;cursor:pointer;display:flex;align-items:center;gap:9px}
+.c-sel-opt:hover,.c-sel-opt.active{background:#eff6ff;color:#2563eb;font-weight:700}
+.minmax-hint{font-size:12px;color:#475569;margin-top:5px;font-weight:600}
+.grad-btn{width:100%;padding:13px;border:none;border-radius:14px;background:linear-gradient(90deg,#2563eb,#0ea5e9);color:#fff;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(37,99,235,.3)}
+.grad-btn:disabled{background:#94a3b8;box-shadow:none}
+
+/* GUARANTEE & EXPLANATION BOXES */
+.guar-box{border-radius:12px;padding:11px 13px;margin-bottom:9px;font-size:12.5px;line-height:1.55}
+.guar-red{background:#fff1f2;border:1px solid #fecdd3;color:#881337}
+.guar-green{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46}
+.guar-blue{background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af;text-align:center;font-weight:600}
+.tag-pill{display:inline-block;padding:2px 8px;border-radius:8px;font-size:11.5px;font-weight:800;margin-right:4px}
+
+/* SLIDE SIDE DRAWER MENU */
+.drawer-mask{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:200}
+.drawer-panel{position:fixed;top:0;bottom:0;left:0;width:280px;background:#fff;z-index:201;padding:16px;display:flex;flex-direction:column;box-shadow:6px 0 24px rgba(0,0,0,.15)}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.drawer-close{width:34px;height:34px;border-radius:50%;background:#f1f5f9;border:none;font-size:16px;cursor:pointer;color:#475569}
+.d-item{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;font-size:14px;font-weight:700;color:#334155;cursor:pointer;margin-bottom:6px;border:none;background:none;width:100%;text-align:left}
+.d-item.active{background:linear-gradient(135deg,#3b82f6,#2563eb);color:#fff;box-shadow:0 4px 12px rgba(37,99,235,.25)}
+.drawer-foot{margin-top:auto;background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:12px}
+
+/* HISTORY, ADMIN & CHAT STYLES */
+.h-item{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:11px;margin-bottom:8px;font-size:12.5px;line-height:1.5}
+.st-badge{padding:2px 8px;border-radius:6px;font-size:11px;font-weight:700}
+.st-Pending{background:#fef3c7;color:#b45309}
+.st-Completed,.st-Approved{background:#dbeafe;color:#1d4ed8}
+.st-Rejected,.st-Refunded{background:#fee2e2;color:#b91c1c}
+.act-btn{padding:6px 10px;border:none;border-radius:8px;font-size:11.5px;font-weight:700;cursor:pointer;margin-top:6px;margin-right:4px;text-decoration:none;display:inline-block}
+.receipt-img{max-width:100%;max-height:220px;border-radius:10px;margin-top:8px;border:1px solid #cbd5e1;display:block}
+.admin-tabs{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:12px}
+.tab-btn{background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;padding:9px 6px;border-radius:10px;font-weight:700;font-size:12px;cursor:pointer}
+.tab-btn.active{background:#2563eb;color:#fff;border-color:#2563eb}
+.req-box-btn{background:#f8fafc;color:#1e293b;border:1.5px solid #cbd5e1;padding:13px 8px;border-radius:12px;font-weight:700;font-size:12.5px;cursor:pointer;text-align:center}
+.req-box-btn.active{border-color:#2563eb;background:#eff6ff;color:#1d4ed8}
+.req-cnt{display:inline-block;background:#f59e0b;color:#fff;font-size:11px;padding:1px 8px;border-radius:12px;margin-top:4px}
+.prof-avatar{width:88px;height:88px;border-radius:50%;border:3px solid #3b82f6;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:38px;background:#eff6ff;overflow:hidden}
+.prof-avatar img{width:100%;height:100%;object-fit:cover}
+.auth-logo{width:76px;height:76px;border-radius:20px;border:2px solid #93c5fd;background:#fff;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:36px;overflow:hidden;box-shadow:0 4px 15px rgba(37,99,235,.15)}
+.auth-logo img{width:100%;height:100%;object-fit:cover}
+.forgot-link{display:block;text-align:right;color:#2563eb;font-size:12px;margin:-4px 0 12px;cursor:pointer;font-weight:600}
+
+/* FULL-SCREEN CHATTING */
+.fs-chat{position:fixed;inset:0;background:#f1f5fb;z-index:999;display:flex;flex-direction:column;max-width:520px;margin:0 auto}
+.fs-chat-head{background:#fff;border-bottom:1px solid #dbeafe;padding:10px 12px;display:flex;align-items:center;gap:10px;flex-shrink:0}
+.fs-back{background:none;border:none;color:#2563eb;font-size:21px;font-weight:bold;cursor:pointer;padding:2px 6px}
+.fs-chat-body{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:#eff6ff}
+.msg-row{max-width:80%;padding:9px 13px;border-radius:15px;font-size:13px;line-height:1.45;word-break:break-word}
+.msg-me{align-self:flex-end;background:linear-gradient(135deg,#2563eb,#0ea5e9);color:#fff;border-bottom-right-radius:3px}
+.msg-them{align-self:flex-start;background:#fff;color:#0f172a;border:1px solid #dbeafe;border-bottom-left-radius:3px}
+.msg-meta{font-size:10px;opacity:.75;margin-top:4px;display:block;text-align:right}
+.chat-media{max-width:100%;max-height:230px;border-radius:10px;margin-top:5px;display:block}
+.fs-chat-foot{background:#fff;border-top:1px solid #dbeafe;padding:8px 10px;flex-shrink:0}
+.chat-bar{display:flex;gap:6px;align-items:center}
+.attach-btn{background:#eff6ff;border:1.5px solid #93c5fd;color:#2563eb;padding:9px 11px;border-radius:20px;cursor:pointer;font-size:15px}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<!-- AUTHENTICATION SECTION -->
+<div id="authSec">
+  <div style="text-align:center;padding:22px 0">
+    <div class="auth-logo" id="authLogoBox">🐉</div>
+    <h1 style="color:#1d4ed8;font-size:23px;font-weight:800">Black Dragon Store</h1>
+    <p style="color:var(--muted);font-size:12.5px;margin-top:4px">Reseller By Lunos • Instant Gaming & Digital Top-up</p>
+  </div>
+  <div class="w-card">
+    <div class="admin-tabs">
+      <button type="button" class="tab-btn active" id="loginTab" onclick="setAuthMode('login')">Login ဝင်ရန်</button>
+      <button type="button" class="tab-btn" id="regTab" onclick="setAuthMode('reg')">အကောင့်သစ်ဖွင့်ရန်</button>
+    </div>
+    <div id="loginBox">
+      <div class="in-grp"><label>Gmail / Telegram Username / Phone No</label><input type="text" id="loginId" placeholder="Gmail သို့ @username သို့ 09xxxxxxxxx"></div>
+      <div class="in-grp"><label>Password</label><input type="password" id="loginPass" placeholder="Password ရိုက်ထည့်ပါ"></div>
+      <a class="forgot-link" onclick="setAuthMode('reset')">🔑 Password မေ့နေပါသလား?</a>
+    </div>
+    <div id="regBox" class="hidden">
+      <div class="in-grp"><label>Gmail လိပ်စာ *</label><input type="email" id="regGmail" placeholder="example@gmail.com"></div>
+      <div class="in-grp"><label>Telegram Username * (Website Username ဖြစ်ပါမည်)</label><input type="text" id="regTg" placeholder="@username"></div>
+      <div class="in-grp"><label>Phone Number *</label><input type="tel" id="regPhone" placeholder="09xxxxxxxxx"></div>
+      <div class="in-grp"><label>Password *</label><input type="password" id="regPass" placeholder="Password သတ်မှတ်ပါ"></div>
+    </div>
+    <div id="resetBox" class="hidden">
+      <div style="font-size:12px;color:#b45309;margin-bottom:10px">အကောင့်ဖွင့်စဉ်က ထည့်ထားသော (၃) ခုလုံး ဖြည့်ပြီး Password အသစ် ပြောင်းပါ။</div>
+      <div class="in-grp"><label>Gmail လိပ်စာ *</label><input type="email" id="rstGmail" placeholder="example@gmail.com"></div>
+      <div class="in-grp"><label>Telegram Username *</label><input type="text" id="rstTg" placeholder="@username"></div>
+      <div class="in-grp"><label>Phone Number *</label><input type="tel" id="rstPhone" placeholder="09xxxxxxxxx"></div>
+      <div class="in-grp"><label>Password အသစ် *</label><input type="password" id="rstNewPass" placeholder="Password အသစ်"></div>
+    </div>
+    <button type="button" class="grad-btn" id="authBtn" onclick="doAuth()">Login ဝင်မည်</button>
+  </div>
+</div>
+
+<!-- MAIN APP SECTION -->
+<div id="appSec" class="hidden">
+  <div class="top-bar">
+    <button type="button" class="menu-circle" onclick="toggleDrawer(true)">☰</button>
+    <div class="brand-center" onclick="goPage('storePage')">
+      <div class="brand-logo" id="hdrLogoBox">🐉</div>
+      <span class="brand-title">Black Dragon Store</span>
+    </div>
+    <div class="prof-circle" id="hdrProfAv" onclick="goPage('profPage')">👤</div>
+  </div>
+
+  <!-- SLIDE SIDE DRAWER MENU -->
+  <div id="drawerMask" class="drawer-mask hidden" onclick="toggleDrawer(false)"></div>
+  <div id="drawerPanel" class="drawer-panel hidden">
+    <div class="drawer-head">
+      <span style="font-size:18px;font-weight:800;color:#1d4ed8">Black Dragon 2.0</span>
+      <button type="button" class="drawer-close" onclick="toggleDrawer(false)">✕</button>
+    </div>
+    <button type="button" class="d-item active" id="dStore" onclick="goPage('storePage')">➕ Order သစ်တင်ရန်</button>
+    <button type="button" class="d-item" id="dHist" onclick="goPage('histPage')">🛍️ Order မှတ်တမ်း</button>
+    <button type="button" class="d-item" id="dWal" onclick="goPage('walPage')">💳 ငွေဖြည့် / ငွေအမ်းမှတ်တမ်း</button>
+    <button type="button" class="d-item" id="dProf" onclick="goPage('profPage')">👤 Profile & People</button>
+    <button type="button" class="d-item hidden" id="dAdm" onclick="goPage('admPage')">👑 Admin Panel</button>
+    <button type="button" class="d-item" style="color:var(--danger)" onclick="logout()">🚪 အကောင့်မှ ထွက်ရန်</button>
+
+    <div class="drawer-foot">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+        <div class="s-av" id="drwAv">👤</div>
+        <div style="min-width:0">
+          <div id="drwName" style="font-weight:800;font-size:13.5px;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">@user</div>
+          <div id="drwGmail" style="font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">gmail</div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;border-top:1px solid #e2e8f0;padding-top:6px">
+        <span style="color:var(--muted)">Balance</span>
+        <span style="color:#2563eb">Ks <span id="drwBal">0</span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOP USER SEARCH & FOLLOWING STRIP -->
+  <div class="search-wrap">
+    <input type="text" class="search-inp" id="topSearchInp" placeholder="🔍 Username (@username) ရိုက်ရှာပြီး Profile & Chat ဝင်ရန်..." onkeyup="onTopSearch()">
+    <div id="topSearchDrop" class="search-drop hidden"></div>
+  </div>
+  <div id="followStrip" class="follow-strip hidden"></div>
+
+  <!-- STORE / ORDER PAGE -->
+  <div id="storePage">
+    <div class="action-grid">
+      <div class="act-card-left" onclick="goPage('walPage')">
+        <div class="act-icon-box">✈️</div>
+        <div>
+          <div class="act-card-title">ငွေဖြည့်သွင်းရန်</div>
+          <div class="act-card-sub">Wallet မှ ဖြည့်ရန်</div>
+        </div>
+      </div>
+      <div class="act-card-right" onclick="contactAdminChat()">
+        <div class="act-icon-box">💬</div>
+        <div>
+          <div class="act-card-title">အကူအညီရယူရန်</div>
+          <div class="act-card-sub">Admin ထံ ဆက်သွယ်ရန်</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bal-card">
+      <div class="bal-top">
+        <div class="bal-av" id="cardAvBox">👤</div>
+        <div>
+          <div style="font-size:11.5px;color:var(--muted)">သင့်ရဲ့ username</div>
+          <div id="cardUsername" style="font-size:17px;font-weight:800;color:#0f172a">@user</div>
+        </div>
+      </div>
+      <div class="bal-badge-row">
+        <span class="badge-star">★ Reseller Member</span>
+        <span class="badge-off">⚡ INSTANT</span>
+      </div>
+      <div style="font-size:12px;color:var(--muted)">လက်ကျန်ငွေ</div>
+      <div class="bal-amt">Ks <span id="walBal">0</span></div>
+    </div>
+
+    <!-- CUSTOM DROPDOWN ORDER CARD (SUPPORTS BOTH FIXED PACKAGES & BOOST QUANTITY) -->
+    <div class="w-card">
+      <div class="cat-pills" id="catPillsBox"></div>
+
+      <div class="in-grp">
+        <input type="text" id="svcSearchInp" placeholder="🔍 ဝန်ဆောင်မှု ရှာဖွေရန်..." onkeyup="onSvcSearch()">
+      </div>
+
+      <div class="in-grp c-sel-wrap">
+        <label>အမျိုးအစား</label>
+        <div class="c-sel-btn" onclick="toggleDrop('catDropMenu')">
+          <span class="c-sel-val" id="catSelText">💎 MLBB Global</span>
+          <span style="color:#64748b;font-size:11px">▼</span>
+        </div>
+        <div class="c-sel-menu hidden" id="catDropMenu"></div>
+      </div>
+
+      <div class="in-grp c-sel-wrap">
+        <label>Service / Package</label>
+        <div class="c-sel-btn" onclick="toggleDrop('pkgDropMenu')">
+          <span class="c-sel-val" id="pkgSelText">ရွေးချယ်ပါ</span>
+          <span style="color:#64748b;font-size:11px">▼</span>
+        </div>
+        <div class="c-sel-menu hidden" id="pkgDropMenu"></div>
+      </div>
+
+      <div class="in-grp">
+        <label id="idLbl">User ID / Link</label>
+        <input type="text" id="tId" placeholder="ID သို့မဟုတ် Link ထည့်ပါ">
+      </div>
+
+      <div class="in-grp hidden" id="srvGrp">
+        <label>Server ID</label>
+        <input type="number" id="sId" placeholder="Server ID ထည့်ပါ">
+      </div>
+
+      <!-- BOOST QUANTITY INPUT (ONLY SHOWN FOR BOOST SERVICES) -->
+      <div class="in-grp hidden" id="boostQtyGrp">
+        <label>အရေအတွက်</label>
+        <input type="number" id="boostQtyInp" placeholder="အရေအတွက် ရိုက်ထည့်ပါ" oninput="calcBoostTotal()">
+        <div class="minmax-hint" id="boostMinMaxTxt">အနည်းဆုံး: 100 - အများဆုံး: 100,000</div>
+      </div>
+
+      <div class="in-grp">
+        <label>ကျသင့်ငွေ</label>
+        <input type="text" id="dispPriceBox" readonly value="Ks 0" style="font-weight:800;color:#1d4ed8;background:#eff6ff">
+      </div>
+
+      <button type="button" class="grad-btn" id="buyBtn" onclick="buyPkg()">Order တင်မည်</button>
+    </div>
+
+    <div class="w-card">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+        <span style="width:28px;height:28px;border-radius:8px;background:#2563eb;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px">🛡️</span>
+        <strong style="font-size:14px;color:#0f172a">အာမခံနှင့် ပြန်ဖြည့်စနစ် ရှင်းလင်းချက်</strong>
+      </div>
+      <div class="guar-box guar-red">
+        <span class="tag-pill" style="background:#ffe4e6;color:#be123c">♻️ အာမခံမပါ</span> → Order ကြာတာ၊ အပြည့်မရောက်တာ၊ ပြန်ကျတာ ဘာမှ ဖြေရှင်းပေးလို့မရပါ။
+      </div>
+      <div class="guar-box guar-green">
+        <span class="tag-pill" style="background:#d1fae5;color:#047857">♻️ အာမခံပါ</span> → အာမခံကာလအတွင်း ပြန်ကျတာရှိခဲ့ပါက အလကား ပြန်ထည့်ပေးသည် (Order Error တက်ပါက Wallet ထဲ ငွေ Auto ပြန်အမ်းပေးပါသည်)။
+      </div>
+      <div class="guar-box guar-blue">
+        📞 Support: @lunosspellcaster • 09696592361
+      </div>
+    </div>
+  </div>
+
+  <!-- WALLET TOPUP PAGE -->
+  <div id="walPage" class="hidden">
+    <div class="w-card">
+      <strong style="font-size:15px;color:#1d4ed8;display:block;margin-bottom:10px">💳 Wallet ငွေဖြည့်သွင်းရန်</strong>
+      <div style="background:#eff6ff;border:1.5px dashed #3b82f6;padding:12px;border-radius:12px;font-size:13px;line-height:1.7;margin-bottom:12px">
+        <strong id="dispPayMethod" style="color:#1d4ed8">KBZPay / Wave Money</strong><br>
+        ဖုန်းနံပါတ်: <strong id="dispPayNum">09696592361</strong> <button type="button" class="act-btn" style="background:#2563eb;color:#fff;margin-top:0" onclick="copyNum()">Copy</button><br>
+        အကောင့်အမည်: <strong id="dispPayName">Htoo Ko Ko</strong><br>
+        <div id="dispPayRules" style="color:#b45309;font-size:12px;margin-top:5px;white-space:pre-line"></div>
+      </div>
+      <div class="in-grp"><label>ငွေလွှဲပမာဏ (MMK)</label><input type="number" id="topAmt" placeholder="10000"></div>
+      <div class="in-grp"><label>ငွေလွှဲပြေစာ (Screenshot)</label><input type="file" id="topFile" accept="image/*"></div>
+      <button type="button" class="grad-btn" id="topBtn" onclick="sendTopup()">ငွေဖြည့်ရန် တင်ပြမည်</button>
+    </div>
+    <div class="w-card">
+      <strong style="font-size:14px;color:#0f172a;display:block;margin-bottom:10px">📜 ငွေဖြည့်မှတ်တမ်း</strong>
+      <div id="topHist">မရှိသေးပါ။</div>
+    </div>
+  </div>
+
+  <!-- ORDER HISTORY PAGE -->
+  <div id="histPage" class="hidden">
+    <div class="w-card">
+      <strong style="font-size:15px;color:#1d4ed8;display:block;margin-bottom:10px">🛍️ Order မှတ်တမ်းများ</strong>
+      <div id="ordHist">မရှိသေးပါ။</div>
+    </div>
+  </div>
+
+  <!-- MY PROFILE & PEOPLE DIRECTORY -->
+  <div id="profPage" class="hidden">
+    <div class="w-card" style="text-align:center">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <strong style="font-size:15px;color:#1d4ed8">👤 ကျွန်ုပ်၏ Profile</strong>
+        <button type="button" class="act-btn" style="background:#2563eb;color:#fff;margin:0" onclick="togglePeopleList()">👥 People</button>
+      </div>
+      <div class="prof-avatar" id="profAvatarBox">🐉</div>
+      <div style="margin-bottom:10px">
+        <label class="act-btn" style="background:#2563eb;color:#fff">📷 ပုံပြောင်းရန်<input type="file" id="profImgInp" accept="image/*" style="display:none" onchange="uploadProfPic(this)"></label>
+        <button type="button" class="act-btn" style="background:#f59e0b;color:#fff" onclick="downloadProfPic()">⬇️ ပုံ Download ဆွဲရန်</button>
+      </div>
+      <div style="text-align:left;background:#f8fafc;padding:11px;border-radius:12px;font-size:12.5px;line-height:1.8;margin-bottom:10px;border:1px solid #e2e8f0">
+        <div>👤 <strong>Username:</strong> <span id="pInfoUser" style="color:#1d4ed8">-</span></div>
+        <div>📧 <strong>Gmail:</strong> <span id="pInfoGmail">-</span></div>
+        <div>📞 <strong>Phone:</strong> <span id="pInfoPhone">-</span></div>
+        <div>💰 <strong>Balance:</strong> <span id="pInfoBal" style="color:#1d4ed8">Ks 0</span></div>
+      </div>
+      <div class="in-grp" style="text-align:left">
+        <label>📝 Bio (ကိုယ်ရေးအကျဉ်း ရေးသားရန်)</label>
+        <textarea id="profBioInp" rows="2" placeholder="သင့်အကြောင်း Bio ရေးထည့်ပါ..."></textarea>
+      </div>
+      <button type="button" class="grad-btn" id="saveProfBtn" onclick="saveProfileBio()">Profile Bio သိမ်းဆည်းမည်</button>
+    </div>
+
+    <div id="peopleCard" class="w-card hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <strong style="font-size:14px;color:#1d4ed8">👥 အသုံးပြုသူများ စာရင်း (People)</strong>
+        <button type="button" class="act-btn" style="background:var(--danger);color:#fff;margin:0" onclick="togglePeopleList()">ပိတ်ရန်</button>
+      </div>
+      <div id="peopleListBox">Loading...</div>
+    </div>
+  </div>
+
+  <!-- PUBLIC USER PROFILE VIEW -->
+  <div id="pubProfPage" class="hidden">
+    <button type="button" class="act-btn" style="background:#fff;color:#1d4ed8;border:1px solid #93c5fd;margin-bottom:10px" onclick="goPage('storePage')">← Home သို့</button>
+    <div class="w-card" style="text-align:center">
+      <div class="prof-avatar" id="pubAvatar">👤</div>
+      <h2 id="pubName" style="color:#1d4ed8;font-size:18px;margin-bottom:4px">@user</h2>
+      <p id="pubBio" style="font-size:12.5px;color:var(--muted);margin-bottom:12px;white-space:pre-line">Bio မရေးထားပါ</p>
+      <div style="display:flex;justify-content:center;gap:10px">
+        <button type="button" class="act-btn" style="padding:10px 18px;font-size:13px" id="pubFollowBtn" onclick="toggleFollowPub()">+ Follow</button>
+        <button type="button" class="act-btn" style="background:#10b981;color:#fff;padding:10px 18px;font-size:13px" onclick="openChatWithPub()">💬 Chat</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN PANEL PAGE -->
+  <div id="admPage" class="hidden">
+    <div class="admin-tabs">
+      <button type="button" class="tab-btn active" id="atOrd" onclick="admTab('ord')">💳 ငွေ & Order</button>
+      <button type="button" class="tab-btn" id="atUser" onclick="admTab('user')">🔍 User & Chat</button>
+      <button type="button" class="tab-btn" id="atProd" onclick="admTab('prod')">📁 Categories & ပုံ</button>
+      <button type="button" class="tab-btn" id="atPkg" onclick="admTab('pkg')">💰 စျေး & Boost Min/Max</button>
+      <button type="button" class="tab-btn" id="atWal" onclick="admTab('wal')" style="grid-column:span 2">⚙️ Logo & Wallet Setting ပြင်ရန်</button>
+    </div>
+
+    <div id="avOrd">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">
+        <button type="button" class="req-box-btn" id="boxOrdBtn" onclick="selectReqBox('order')">
+          <div>📦 Order Request</div>
+          <div class="req-cnt" id="ordPendingBadge">Pending: 0</div>
+        </button>
+        <button type="button" class="req-box-btn" id="boxTopBtn" onclick="selectReqBox('topup')">
+          <div>💳 Topup Request</div>
+          <div class="req-cnt" id="topPendingBadge">Pending: 0</div>
+        </button>
+      </div>
+      <div id="reqHintBox" class="w-card" style="text-align:center;color:var(--muted);font-size:12.5px">
+        👆 အပေါ်မှ <strong>Order Request</strong> သို့မဟုတ် <strong>Topup Request</strong> ဘောင်ကို နှိပ်ပြီး စစ်ဆေးပါ။
+      </div>
+      <div id="ordReqCard" class="w-card hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <strong style="color:#1d4ed8">📦 Order Request များ</strong>
+          <button type="button" class="act-btn" style="background:#2563eb;color:#fff;margin:0" onclick="loadAdmin()">🔄 Refresh</button>
+        </div>
+        <div id="admOrdList">Loading...</div>
+      </div>
+      <div id="topReqCard" class="w-card hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <strong style="color:#1d4ed8">💳 Topup Request များ</strong>
+          <button type="button" class="act-btn" style="background:#2563eb;color:#fff;margin:0" onclick="loadAdmin()">🔄 Refresh</button>
+        </div>
+        <div id="admTopList">Loading...</div>
+      </div>
+    </div>
+
+    <div id="avUser" class="hidden">
+      <div class="w-card">
+        <strong style="color:#1d4ed8;display:block;margin-bottom:8px">🔍 User ရှာဖွေပြီး Chat / ငွေ / Password ထိန်းချုပ်ရန်</strong>
+        <div class="in-grp"><input type="text" id="searchUserInp" placeholder="@username သို့ Gmail သို့ 09xxxxxxxxx" onkeyup="searchUsers()"></div>
+        <div id="userSearchResults">Loading...</div>
+      </div>
+    </div>
+
+    <div id="avProd" class="hidden">
+      <div class="w-card">
+        <strong style="color:#1d4ed8;display:block;margin-bottom:8px">➕ Category အသစ် ဖန်တီးရန်</strong>
+        <div class="in-grp"><label>Category နာမည်</label><input type="text" id="npTitle" placeholder="TikTok Boost / MLBB / Blood Strike"></div>
+        <div class="in-grp"><label>စာသားအတို</label><input type="text" id="npSub" placeholder="Instant Top-up"></div>
+        <div class="in-grp"><label>📷 Logo ပုံ ရွေးပါ</label><input type="file" id="npImg" accept="image/*"></div>
+        <div class="in-grp"><label>Emoji Icon</label><input type="text" id="npIcon" value="🎮"></div>
+        <div class="in-grp"><label>ID ပုံစံ</label><select id="npType"><option value="single">ID / Link တစ်ကွက်တည်း</option><option value="double">User ID + Server ID ၂ ကွက် (MLBB)</option></select></div>
+        <div class="in-grp"><label>ID Label</label><input type="text" id="npLbl" placeholder="Link သို့မဟုတ် User ID"></div>
+        <button type="button" class="grad-btn" id="cpBtn" onclick="createProd()">Category အသစ် တင်မည်</button>
+      </div>
+      <div class="w-card"><strong style="color:#1d4ed8;display:block;margin-bottom:8px">🗂️ ရှိပြီးသား Categories များ (ပုံပြောင်းရန်)</strong><div id="admProdList">Loading...</div></div>
+    </div>
+
+    <!-- ADMIN PACKAGE & BOOST MIN/MAX CONFIG -->
+    <div id="avPkg" class="hidden">
+      <div class="w-card">
+        <strong style="color:#1d4ed8;display:block;margin-bottom:8px">➕ Service / Package ထည့်ရန်</strong>
+        <div class="in-grp"><label>Category ရွေးပါ</label><select id="pkgProdSel" onchange="renderAdmPkgs()"></select></div>
+        <div class="in-grp">
+          <label>Service ပုံစံ ရွေးပါ</label>
+          <select id="npMode" onchange="togglePkgModeForm()">
+            <option value="fixed">📦 ပုံမှန် Package (MLBB / PUBG / Blood Strike / Apps)</option>
+            <option value="boost">⚡ Boost Service (ဝယ်သူကိုယ်တိုင် အရေအတွက် ရိုက်ထည့်ရန်)</option>
+          </select>
+        </div>
+        <div class="in-grp"><label>Service / Package နာမည်</label><input type="text" id="npName" placeholder="ဥပမာ - TikTok Promote Likes (ပြန်မကျ)"></div>
+        <div class="in-grp"><label id="npPriceLbl">စျေးနှုန်း (MMK)</label><input type="number" id="npPrice" placeholder="ဥပမာ - 11500"></div>
+
+        <!-- MIN / MAX INPUTS FOR BOOST SERVICE -->
+        <div id="boostMinMaxForm" class="hidden">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <div class="in-grp"><label>အနည်းဆုံး (Min Qty)</label><input type="number" id="npMinQty" value="100" placeholder="100"></div>
+            <div class="in-grp"><label>အများဆုံး (Max Qty)</label><input type="number" id="npMaxQty" value="100000" placeholder="100000"></div>
+          </div>
+        </div>
+
+        <div class="in-grp"><label>Auto SMM Service ID (dpmyanmar.com ID)</label><input type="number" id="npSmmId" placeholder="ဥပမာ - 3"></div>
+        <div class="in-grp" id="fixedQtyGrp"><label>Auto Fixed Quantity (ပုံမှန် Apps/Package အတွက်)</label><input type="number" id="npSmmQty" placeholder="1000"></div>
+        <button type="button" class="grad-btn" onclick="addPkg()">Service / Package ထည့်မည်</button>
+      </div>
+      <div class="w-card"><strong style="color:#1d4ed8;display:block;margin-bottom:8px">📋 စျေးနှုန်းစာရင်း</strong><div id="admPkgList">Loading...</div></div>
+    </div>
+
+    <div id="avWal" class="hidden">
+      <div class="w-card">
+        <strong style="color:#1d4ed8;display:block;margin-bottom:8px">🖼️ Black Dragon Store Logo ပုံ တင်ရန်</strong>
+        <div style="display:flex;align-items:center;gap:12px">
+          <div class="brand-logo" id="admLogoPreview" style="width:54px;height:54px;font-size:26px">🐉</div>
+          <div>
+            <label class="act-btn" style="background:#2563eb;color:#fff;margin:0">📷 Logo ပုံ ရွေးတင်မည်<input type="file" accept="image/*" style="display:none" onchange="uploadStoreLogo(this)"></label>
+            <button type="button" class="act-btn" style="background:var(--danger);color:#fff" onclick="removeStoreLogo()">ပုံဖျက်မည်</button>
+          </div>
+        </div>
+      </div>
+      <div class="w-card">
+        <strong style="color:#1d4ed8;display:block;margin-bottom:8px">⚙️ Wallet ငွေဖြည့် အချက်အလက် ပြင်ရန်</strong>
+        <div class="in-grp"><label>ငွေလွှဲအမျိုးအစား</label><input type="text" id="setPayMethod"></div>
+        <div class="in-grp"><label>ငွေလက်ခံမည့် ဖုန်းနံပါတ်</label><input type="text" id="setPayNum"></div>
+        <div class="in-grp"><label>အကောင့်အမည်</label><input type="text" id="setPayName"></div>
+        <div class="in-grp"><label>ငွေဖြည့် စည်းကမ်းချက်များ</label><textarea id="setPayRules" rows="3"></textarea></div>
+        <button type="button" class="grad-btn" id="saveWalSetBtn" onclick="saveWalletSettings()">ပြင်ဆင်ချက်များ သိမ်းမည်</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FULL-SCREEN CHATTING PAGE -->
+<div id="fsChatModal" class="fs-chat hidden">
+  <div class="fs-chat-head">
+    <button type="button" class="fs-back" onclick="closeFullChat()">←</button>
+    <div class="s-av" id="chatPeerAv" style="width:42px;height:42px">👤</div>
+    <div style="flex:1;min-width:0">
+      <div id="chatPeerName" style="font-weight:800;font-size:14.5px;color:#1d4ed8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">@user</div>
+      <div id="chatPeerBio" style="font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Bio</div>
+    </div>
+    <button type="button" class="act-btn" style="background:#2563eb;color:#fff;margin:0" onclick="loadFullChat(true)">🔄</button>
+  </div>
+  <div class="fs-chat-body" id="fsChatBody">စာများ ရယူနေပါသည်...</div>
+  <div class="fs-chat-foot">
+    <div id="chatFilePrev" style="font-size:11.5px;color:#b45309;margin-bottom:6px" class="hidden"></div>
+    <div class="chat-bar">
+      <label class="attach-btn" title="Photo / Video / File ရွေးရန်">📎<input type="file" id="fsChatFile" style="display:none" onchange="onChatFilePick()"></label>
+      <input type="text" id="fsChatTxt" placeholder="မက်ဆေ့ချ် ရေးပါ..." style="border-radius:20px;padding:10px 14px">
+      <button type="button" class="act-btn" id="fsSendBtn" onclick="sendFullChatMsg()" style="background:#2563eb;color:#fff;border-radius:20px;padding:10px 16px;margin:0">ပို့</button>
+    </div>
+  </div>
+</div><script>
+const DB_URL="https://black-dragpn-default-rtdb.firebaseio.com";
+const ADMIN_EMAIL="htookokonakai@gmail.com";
+const BOT_TOKEN="9003200911:AAH0VMd9Fn4QNKJVzPkBm3WZTEfsVz_tTUo";
+const CHAT_ID="7783357513";
+const ADMINS=["htookokonakai@gmail.com","09696592361","@lunosspellcaster","lunosspellcaster"];
+const DP_API="https://dpmyanmar.com/api/v2";
+const DP_K=["5a5943c6","373bd3ed","575a6a1d","4394df11"].join("");
+
+let user=null,authMode='login',catalog={},curProd=null,selPkg=null,allUsersCache=[],activeReqBox=null;
+let viewingPubUser=null,activeChatRoom=null,activeChatPeer=null;
+let walletCfg={method:"KBZPay / Wave Money",phone:"09696592361",name:"Htoo Ko Ko",rules:"• Note တွင် သင့်အကောင့် Username ကို မဖြစ်မနေ ရေးပေးပါ။\n• ငွေလွှဲပြီး ၅ မိနစ်အတွင်း Wallet ထဲသို့ ငွေထည့်ပေးပါမည်။",storeLogo:""};
+
+async function dbReq(path,method="GET",body=null){
+  const opt={method,headers:{"Content-Type":"application/json"}};
+  if(body!==null)opt.body=JSON.stringify(body);
+  const res=await fetch(DB_URL+"/"+path+".json",opt);
+  if(!res.ok)throw new Error("DB Error ("+res.status+")");
+  return await res.json();
+}
+
+async function placeAutoSmm(serviceId,targetLink,qty){
+  const url=DP_API+"?key="+DP_K+"&action=add&service="+encodeURIComponent(serviceId)+"&link="+encodeURIComponent(targetLink)+"&quantity="+encodeURIComponent(qty);
+  let err="API Failed";
+  try{
+    const p=new URLSearchParams({key:DP_K,action:"add",service:String(serviceId),link:String(targetLink),quantity:String(qty)});
+    const r=await fetch(DP_API,{method:"POST",body:p});
+    const d=await r.json();
+    if(d&&d.order)return{ok:true,orderId:String(d.order)};
+    if(d&&d.error)err=d.error;
+  }catch(e){}
+  try{
+    const r2=await fetch("https://corsproxy.io/?"+encodeURIComponent(url));
+    const d2=await r2.json();
+    if(d2&&d2.order)return{ok:true,orderId:String(d2.order)};
+    if(d2&&d2.error)err=d2.error;
+  }catch(e2){}
+  return{ok:false,error:err};
+}
+
+async function sendEmailAlert(subject,detailsObj){
+  try{
+    const fd=new FormData();
+    fd.append("_subject",subject);fd.append("_captcha","false");fd.append("Store","Black Dragon Store");
+    for(const k in detailsObj)fd.append(k,String(detailsObj[k]));
+    fd.append("Time",new Date().toLocaleString());
+    await fetch("https://formsubmit.co/ajax/"+ADMIN_EMAIL,{method:"POST",headers:{"Accept":"application/json"},body:fd});
+  }catch(e){}
+}
+
+const DEF_CAT={
+  MLBB:{order:1,title:"MLBB Global",subtitle:"Diamonds & Passes",icon:"💎",image:"",inputType:"double",idLabel:"MLBB User ID",packages:[
+    {name:"Weekly Pass",price:7200},{name:"Weekly Elite Bundle",price:3800},
+    {name:"Monthly Epic Bundle",price:18500},{name:"Miya Twilight Pass",price:38400},
+    {name:"50 + 50 Diamonds (2X)",price:3900},{name:"150 + 150 Diamonds (2X)",price:11300},
+    {name:"250 + 250 Diamonds (2X)",price:17700},{name:"500 + 500 Diamonds (2X)",price:36100},
+    {name:"86 Diamonds",price:5950},{name:"172 Diamonds",price:11600},
+    {name:"257 Diamonds",price:16800},{name:"706 Diamonds",price:44800},
+    {name:"1895 Diamonds",price:140000},{name:"3688 Diamonds",price:229000},
+    {name:"5532 Diamonds",price:345000},{name:"9288 Diamonds",price:570000}
+  ]},
+  PUBG:{order:2,title:"PUBG Mobile",subtitle:"Global UC",icon:"🔫",image:"",inputType:"single",idLabel:"PUBG Character ID",packages:[
+    {name:"10 UC",price:1200},{name:"30 UC",price:3400},{name:"60 UC",price:5400},
+    {name:"120 UC",price:11200},{name:"325 UC",price:26400},{name:"660 UC",price:53200},
+    {name:"30 + 30 UC",price:3600},{name:"60 + 60 UC",price:7300},{name:"300 + 175 UC",price:29200}
+  ]},
+  TIKTOK:{order:3,title:"TikTok Boost",subtitle:"Custom Quantity Boost",icon:"🎵",image:"",inputType:"single",idLabel:"TikTok Video Link",packages:[
+    {isBoost:true,name:"TikTok Promote Likes | ပြန်မကျ (1K = 11,500 Ks)",price:11500,minQty:100,maxQty:100000,smmId:3},
+    {isBoost:true,name:"TikTok Promote Views | ပြန်မကျ (1K = 900 Ks)",price:900,minQty:100,maxQty:1000000,smmId:135},
+    {isBoost:true,name:"TikTok Monetize Views (1K = 400 Ks)",price:400,minQty:1000,maxQty:500000,smmId:5}
+  ]},
+  TG_STARS:{order:4,title:"Telegram Stars",subtitle:"Instant Stars",icon:"⭐",image:"",inputType:"single",idLabel:"Telegram @username",packages:[
+    {name:"1,500 Stars",price:107300},{name:"2,500 Stars",price:171000},{name:"5,000 Stars",price:340000},{name:"10,000 Stars",price:680000}
+  ]},
+  TG_PREM:{order:5,title:"TG Premium",subtitle:"3M / 6M / 1Y",icon:"🚀",image:"",inputType:"single",idLabel:"Telegram @username",packages:[
+    {name:"3 Months Premium",price:57000},{name:"6 Months Premium",price:75000},{name:"1 Year Premium",price:135000}
+  ]},
+  APPS:{order:6,title:"Premium Apps & VPN",subtitle:"Auto Delivery",icon:"👑",image:"",inputType:"single",idLabel:"Gmail သို့ @username",packages:[
+    {name:"Outline VPN Pro (1M)",price:4500,smmId:105,smmQty:1000},
+    {name:"Canva Pro Edu (Lifetime)",price:8000,smmId:107,smmQty:1000},
+    {name:"Gemini Plus (6 Months)",price:11000,smmId:143,smmQty:1000},
+    {name:"CapCut Pro (1 Month)",price:15000,smmId:106,smmQty:1000},
+    {name:"Alight Motion (1 Year)",price:8000,smmId:139,smmQty:1000}
+  ]}
+};
+
+function compressImg(file,max){
+  return new Promise(res=>{
+    if(!file)return res("");
+    const r=new FileReader();
+    r.onload=e=>{
+      const img=new Image();
+      img.onload=()=>{
+        const c=document.createElement('canvas');let w=img.width,h=img.height;
+        if(w>h&&w>max){h*=max/w;w=max}else if(h>max){w*=max/h;h=max}
+        c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);
+        res(c.toDataURL('image/jpeg',0.75));
+      };
+      img.onerror=()=>res("");img.src=e.target.result;
+    };
+    r.onerror=()=>res("");r.readAsDataURL(file);
+  });
+}
+
+function readFileAsBase64(file){
+  return new Promise(res=>{
+    if(!file)return res("");
+    const r=new FileReader();
+    r.onload=e=>res(e.target.result);
+    r.onerror=()=>res("");
+    r.readAsDataURL(file);
+  });
+}
+
+async function sendTg(ep,body,isForm){
+  try{
+    const opt=isForm?{method:"POST",body}:{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)};
+    await fetch("https://api.telegram.org/bot"+BOT_TOKEN+"/"+ep,opt);
+  }catch(e){}
+}
+
+function safeKey(s){return s.toLowerCase().trim().replace(/[.#$\[\]@]/g,'_')}
+function checkUserAdmin(u){
+  if(!u)return false;
+  return[u.id,u.gmail,u.tg,u.phone].map(x=>(x||"").toLowerCase().trim()).some(x=>ADMINS.includes(x));
+}
+
+function catBadgeHtml(p){
+  return p.image?'<img src="'+p.image+'" class="cat-ico">':'<span>'+(p.icon||'🎮')+'</span>';
+}
+
+function toggleDrawer(open){
+  document.getElementById('drawerMask').classList.toggle('hidden',!open);
+  document.getElementById('drawerPanel').classList.toggle('hidden',!open);
+}
+
+function applyStoreLogos(){
+  const logoHtml=walletCfg.storeLogo?'<img src="'+walletCfg.storeLogo+'">':'🐉';
+  if(document.getElementById('authLogoBox'))document.getElementById('authLogoBox').innerHTML=logoHtml;
+  if(document.getElementById('hdrLogoBox'))document.getElementById('hdrLogoBox').innerHTML=logoHtml;
+  if(document.getElementById('admLogoPreview'))document.getElementById('admLogoPreview').innerHTML=logoHtml;
+}
+
+async function uploadStoreLogo(inp){
+  if(!inp.files[0])return;
+  const b64=await compressImg(inp.files[0],260);
+  if(!b64)return alert("ပုံဖတ်မရပါ။");
+  walletCfg.storeLogo=b64;
+  await dbReq("settings/walletTopup","PATCH",{storeLogo:b64});
+  applyStoreLogos();alert("✅ Store Logo ပုံ တင်ပြီးပါပြီ။");
+}
+
+async function removeStoreLogo(){
+  if(!confirm("Store Logo ပုံ ဖျက်မှာ သေချာပါသလား?"))return;
+  walletCfg.storeLogo="";
+  await dbReq("settings/walletTopup","PATCH",{storeLogo:""});
+  applyStoreLogos();
+}
+
+function setAuthMode(m){
+  authMode=m;
+  document.getElementById('loginTab').classList.toggle('active',m==='login');
+  document.getElementById('regTab').classList.toggle('active',m==='reg');
+  document.getElementById('loginBox').classList.toggle('hidden',m!=='login');
+  document.getElementById('regBox').classList.toggle('hidden',m!=='reg');
+  document.getElementById('resetBox').classList.toggle('hidden',m!=='reset');
+  document.getElementById('authBtn').innerText=m==='login'?'Login ဝင်မည်':(m==='reg'?'အကောင့်သစ် ဖွင့်မည်':'Password အသစ် ပြောင်းမည်');
+}
+
+async function doAuth(){
+  const btn=document.getElementById('authBtn');btn.disabled=true;btn.innerText="ခဏစောင့်ပါ...";
+  try{
+    if(authMode==='reg'){
+      const gmail=document.getElementById('regGmail').value.trim().toLowerCase();
+      let tg=document.getElementById('regTg').value.trim();
+      const phone=document.getElementById('regPhone').value.trim();
+      const pw=document.getElementById('regPass').value.trim();
+      if(!gmail||!tg||!phone||!pw){btn.disabled=false;btn.innerText='အကောင့်သစ် ဖွင့်မည်';return alert("အားလုံး ဖြည့်စွက်ပေးပါ။")}
+      if(!tg.startsWith('@'))tg='@'+tg;
+      const allU=await dbReq("users","GET");
+      if(allU&&Object.values(allU).some(x=>(x.gmail&&x.gmail.toLowerCase()===gmail)||(x.tg&&x.tg.toLowerCase()===tg.toLowerCase())||(x.phone&&x.phone===phone))){
+        btn.disabled=false;btn.innerText='အကောင့်သစ် ဖွင့်မည်';return alert("ဤအချက်အလက်ဖြင့် အကောင့်ရှိပြီးသားပါ။ Login ဝင်ပါ။");
+      }
+      const key=safeKey(tg);
+      const u={key,id:tg,username:tg,gmail,tg,phone,pw,bal:0,avatar:'',bio:'',following:{},ts:Date.now()};
+      await dbReq("users/"+key,"PUT",u);
+      alert("✅ အကောင့်ဖွင့်ပြီးပါပြီ။ Username: "+tg);onLogin(u);
+    }else if(authMode==='reset'){
+      const gmail=document.getElementById('rstGmail').value.trim().toLowerCase();
+      let tg=document.getElementById('rstTg').value.trim().toLowerCase();
+      const phone=document.getElementById('rstPhone').value.trim();
+      const newPw=document.getElementById('rstNewPass').value.trim();
+      if(!gmail||!tg||!phone||!newPw){btn.disabled=false;btn.innerText='Password အသစ် ပြောင်းမည်';return alert("အားလုံး ဖြည့်ပါ။")}
+      if(!tg.startsWith('@'))tg='@'+tg;
+      const allU=await dbReq("users","GET");let mk=null;
+      if(allU)for(const k in allU){const u=allU[k];if((u.gmail||"").toLowerCase()===gmail&&((u.tg||u.id||"").toLowerCase()===tg)&&u.phone===phone){mk=k;break}}
+      if(!mk)alert("❌ အချက်အလက် (၃) ခု မကိုက်ညီပါ။ Admin ထံ ဆက်သွယ်ပါ။");
+      else{await dbReq("users/"+mk,"PATCH",{pw:newPw,password:newPw});alert("✅ Password ပြောင်းပြီးပါပြီ။");setAuthMode('login')}
+    }else{
+      const li=document.getElementById('loginId').value.trim().toLowerCase();
+      const pw=document.getElementById('loginPass').value.trim();
+      if(!li||!pw){btn.disabled=false;btn.innerText='Login ဝင်မည်';return alert("အကောင့်နှင့် Password ထည့်ပါ။")}
+      const allU=await dbReq("users","GET");let found=null;
+      if(allU){
+        const at=li.startsWith('@')?li:'@'+li;
+        found=Object.values(allU).find(x=>((x.gmail&&x.gmail.toLowerCase()===li)||(x.tg&&(x.tg.toLowerCase()===li||x.tg.toLowerCase()===at))||(x.phone&&x.phone===li)||(x.id&&(x.id.toLowerCase()===li||x.id.toLowerCase()===at)))&&(x.pw===pw||x.password===pw));
+      }
+      if(!found)alert("❌ အကောင့် သို့မဟုတ် Password မှားနေပါသည်။");else onLogin(found);
+    }
+  }catch(e){alert("❌ Error: "+e.message)}
+  btn.disabled=false;btn.innerText=authMode==='login'?'Login ဝင်မည်':(authMode==='reg'?'အကောင့်သစ် ဖွင့်မည်':'Password အသစ် ပြောင်းမည်');
+}
+
+function onLogin(u){
+  const un=u.tg||u.username||u.id||u.identifier;
+  user={key:u.key||u.safeKey||safeKey(un),id:un,gmail:u.gmail||'',tg:u.tg||un,phone:u.phone||'',bal:u.bal??u.balance??0,avatar:u.avatar||'',bio:u.bio||'',following:u.following||{}};
+  localStorage.setItem('bd_u3',JSON.stringify(user));
+  document.getElementById('authSec').classList.add('hidden');
+  document.getElementById('appSec').classList.remove('hidden');
+  updateUserUI();
+  if(checkUserAdmin(user))document.getElementById('dAdm').classList.remove('hidden');
+  loadCat();loadWalletSettings();refreshBal();syncUsersAndStrip();
+}
+
+function updateUserUI(){
+  if(!user)return;
+  document.getElementById('cardUsername').innerText=user.id;
+  document.getElementById('drwName').innerText=user.id;
+  document.getElementById('drwGmail').innerText=user.gmail||user.phone||'';
+  const avHtml=user.avatar?'<img src="'+user.avatar+'">':'👤';
+  document.getElementById('hdrProfAv').innerHTML=avHtml;
+  document.getElementById('cardAvBox').innerHTML=avHtml;
+  document.getElementById('drwAv').innerHTML=avHtml;
+}
+
+function logout(){localStorage.removeItem('bd_u3');localStorage.removeItem('bd_u2');location.reload()}
+
+async function refreshBal(){
+  if(!user)return;
+  try{
+    const d=await dbReq("users/"+user.key,"GET");
+    if(d){
+      user.bal=d.bal??d.balance??0;
+      user.avatar=d.avatar||user.avatar||'';
+      user.bio=d.bio??user.bio??'';
+      user.gmail=d.gmail||user.gmail||'';
+      user.phone=d.phone||user.phone||'';
+      user.following=d.following||user.following||{};
+      const fmt=Number(user.bal).toLocaleString();
+      document.getElementById('walBal').innerText=fmt;
+      document.getElementById('drwBal').innerText=fmt;
+      updateUserUI();
+    }
+  }catch(e){}
+}
+
+// --- CUSTOM DROPDOWN UI & BOOST QUANTITY CALCULATOR ---
+function toggleDrop(id){
+  const el=document.getElementById(id);
+  const wasHidden=el.classList.contains('hidden');
+  document.querySelectorAll('.c-sel-menu').forEach(m=>m.classList.add('hidden'));
+  if(wasHidden)el.classList.remove('hidden');
+}
+
+async function loadCat(){
+  try{
+    let d=await dbReq("catalog","GET");
+    if(!d){await dbReq("catalog","PUT",DEF_CAT);d=DEF_CAT}
+    catalog=d;
+    buildOrderUI();
+    if(checkUserAdmin(user)){renderAdmProds();fillProdDrop()}
+  }catch(e){}
+}
+
+function buildOrderUI(){
+  const keys=Object.keys(catalog).sort((a,b)=>(catalog[a].order||99)-(catalog[b].order||99));
+  const pills=document.getElementById('catPillsBox');
+  const catMenu=document.getElementById('catDropMenu');
+  pills.innerHTML='';catMenu.innerHTML='';
+
+  const allBtn=document.createElement('button');
+  allBtn.type='button';allBtn.className='pill-btn active';allBtn.innerHTML='⊞ All';
+  allBtn.onclick=()=>selectPill('ALL',allBtn);
+  pills.appendChild(allBtn);
+
+  keys.forEach(k=>{
+    const p=catalog[k];
+    const b=document.createElement('button');
+    b.type='button';b.className='pill-btn';
+    b.innerHTML=catBadgeHtml(p)+'<span>'+p.title+'</span>';
+    b.onclick=()=>selectPill(k,b);
+    pills.appendChild(b);
+
+    const opt=document.createElement('div');
+    opt.className='c-sel-opt';
+    opt.id='catOpt_'+k;
+    opt.innerHTML=catBadgeHtml(p)+'<span>'+p.title+'</span>';
+    opt.onclick=()=>{
+      document.getElementById('catDropMenu').classList.add('hidden');
+      selectCategoryItem(k);
+    };
+    catMenu.appendChild(opt);
+  });
+
+  if(keys.length)selectCategoryItem(keys[0]);
+}
+
+function selectPill(k,btn){
+  document.querySelectorAll('.pill-btn').forEach(x=>x.classList.remove('active'));
+  btn.classList.add('active');
+  if(k!=='ALL')selectCategoryItem(k);
+}
+
+function selectCategoryItem(k){
+  curProd=k;
+  const p=catalog[k];if(!p)return;
+  document.getElementById('catSelText').innerHTML=catBadgeHtml(p)+'<span>'+p.title+'</span>';
+  document.querySelectorAll('#catDropMenu .c-sel-opt').forEach(x=>x.classList.remove('active'));
+  const act=document.getElementById('catOpt_'+k);if(act)act.classList.add('active');
+  populatePkgs(k);
+}
+
+function populatePkgs(k){
+  const p=catalog[k];if(!p)return;
+  document.getElementById('idLbl').innerText=p.idLabel||'User ID / Link';
+  document.getElementById('srvGrp').classList.toggle('hidden',p.inputType!=='double');
+  const pkgMenu=document.getElementById('pkgDropMenu');
+  pkgMenu.innerHTML='';
+  const pkgs=p.packages?Object.values(p.packages):[];
+  pkgs.forEach((pkg,idx)=>{
+    const opt=document.createElement('div');
+    opt.className='c-sel-opt'+(idx===0?' active':'');
+    const rateLabel=pkg.isBoost?(' (1K = Ks '+Number(pkg.price).toLocaleString()+')'):(' — Ks '+Number(pkg.price).toLocaleString());
+    opt.innerHTML=catBadgeHtml(p)+'<span>'+(pkg.smmId?'⚡ ':'')+pkg.name+rateLabel+'</span>';
+    opt.onclick=()=>{
+      document.querySelectorAll('#pkgDropMenu .c-sel-opt').forEach(x=>x.classList.remove('active'));
+      opt.classList.add('active');
+      document.getElementById('pkgDropMenu').classList.add('hidden');
+      selectPackageItem(pkg);
+    };
+    pkgMenu.appendChild(opt);
+  });
+  if(pkgs.length)selectPackageItem(pkgs[0]);
+  else{
+    selPkg=null;
+    document.getElementById('boostQtyGrp').classList.add('hidden');
+    document.getElementById('pkgSelText').innerText='Package မရှိသေးပါ';
+    document.getElementById('dispPriceBox').value='Ks 0';
+  }
+}
+
+function selectPackageItem(pkg){
+  selPkg=pkg;
+  const p=catalog[curProd]||{};
+  const rateLabel=pkg.isBoost?(' (1K = Ks '+Number(pkg.price).toLocaleString()+')'):(' — Ks '+Number(pkg.price).toLocaleString());
+  document.getElementById('pkgSelText').innerHTML=catBadgeHtml(p)+'<span>'+(pkg.smmId?'⚡ ':'')+pkg.name+rateLabel+'</span>';
+
+  const qtyGrp=document.getElementById('boostQtyGrp');
+  if(pkg.isBoost){
+    qtyGrp.classList.remove('hidden');
+    const minQ=pkg.minQty||100;
+    const maxQ=pkg.maxQty||100000;
+    document.getElementById('boostMinMaxTxt').innerText='အနည်းဆုံး: '+Number(minQ).toLocaleString()+' - အများဆုံး: '+Number(maxQ).toLocaleString();
+    document.getElementById('boostQtyInp').value=minQ;
+    calcBoostTotal();
+  }else{
+    qtyGrp.classList.add('hidden');
+    document.getElementById('dispPriceBox').value='Ks '+Number(pkg.price).toLocaleString();
+  }
+}
+
+function calcBoostTotal(){
+  if(!selPkg||!selPkg.isBoost)return;
+  const q=parseInt(document.getElementById('boostQtyInp').value)||0;
+  const total=Math.ceil((q/1000)*Number(selPkg.price));
+  document.getElementById('dispPriceBox').value='Ks '+total.toLocaleString();
+}
+
+function onSvcSearch(){
+  const q=(document.getElementById('svcSearchInp').value||"").toLowerCase().trim();
+  if(!q)return;
+  for(const k in catalog){
+    const pkgs=catalog[k].packages?Object.values(catalog[k].packages):[];
+    const found=pkgs.find(x=>x.name.toLowerCase().includes(q));
+    if(found){
+      selectCategoryItem(k);
+      selectPackageItem(found);
+      break;
+    }
+  }
+}
+
+// --- CONTACT ADMIN DIRECTLY ---
+async function contactAdminChat(){
+  await syncUsersAndStrip();
+  const adm=allUsersCache.find(u=>checkUserAdmin(u)&&u.key!==user.key)||allUsersCache.find(u=>checkUserAdmin(u));
+  if(adm)openFullChatWithPeer(adm);
+  else alert("Admin Account (@lunosspellcaster) ကို ရှာမတွေ့သေးပါ။");
+}
+
+// --- TOP SEARCH & FOLLOW STRIP ---
+async function syncUsersAndStrip(){
+  try{
+    const d=await dbReq("users","GET");
+    allUsersCache=d?Object.keys(d).map(k=>({key:k,...d[k]})):[];
+    renderFollowStrip();
+  }catch(e){}
+}
+
+function renderFollowStrip(){
+  const strip=document.getElementById('followStrip');
+  const fKeys=user&&user.following?Object.keys(user.following).filter(k=>user.following[k]):[];
+  if(!fKeys.length){strip.classList.add('hidden');return}
+  strip.innerHTML='';let count=0;
+  fKeys.forEach(fk=>{
+    const peer=allUsersCache.find(u=>u.key===fk);if(!peer)return;
+    count++;const pname=peer.tg||peer.id||peer.key;
+    const item=document.createElement('div');item.className='f-bubble';
+    item.onclick=()=>openFullChatWithPeer(peer);
+    item.innerHTML='<div class="av">'+(peer.avatar?'<img src="'+peer.avatar+'">':'👤')+'</div><span>'+pname+'</span>';
+    strip.appendChild(item);
+  });
+  strip.classList.toggle('hidden',count===0);
+}
+
+function onTopSearch(){
+  const q=(document.getElementById('topSearchInp').value||"").toLowerCase().trim();
+  const drop=document.getElementById('topSearchDrop');
+  if(!q){drop.classList.add('hidden');return}
+  const matches=allUsersCache.filter(u=>u.key!==user.key&&((u.id&&u.id.toLowerCase().includes(q))||(u.tg&&u.tg.toLowerCase().includes(q)))).slice(0,12);
+  drop.innerHTML='';
+  if(!matches.length)drop.innerHTML='<div style="padding:10px;font-size:12px;color:var(--muted);text-align:center">Username မတွေ့ပါ</div>';
+  else matches.forEach(u=>{
+    const uname=u.tg||u.id||u.key;
+    const row=document.createElement('div');row.className='s-item';
+    row.onclick=()=>{drop.classList.add('hidden');document.getElementById('topSearchInp').value='';openPublicProfile(u)};
+    row.innerHTML='<div class="s-av">'+(u.avatar?'<img src="'+u.avatar+'">':'👤')+'</div><div style="flex:1;min-width:0"><div style="font-weight:bold;font-size:13px;color:#1d4ed8">'+uname+'</div><div style="font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+(u.bio||'Bio မရေးထားပါ')+'</div></div>';
+    drop.appendChild(row);
+  });
+  drop.classList.remove('hidden');
+}
+
+function openPublicProfile(peer){
+  viewingPubUser=peer;
+  ['storePage','walPage','histPage','profPage','admPage'].forEach(x=>document.getElementById(x).classList.add('hidden'));
+  document.getElementById('pubProfPage').classList.remove('hidden');
+  document.getElementById('pubAvatar').innerHTML=peer.avatar?'<img src="'+peer.avatar+'">':'👤';
+  document.getElementById('pubName').innerText=peer.tg||peer.id||peer.key;
+  document.getElementById('pubBio').innerText=peer.bio||'Bio မရေးထားပါ';
+  updatePubFollowBtn();
+}
+
+function updatePubFollowBtn(){
+  if(!viewingPubUser)return;
+  const isF=user.following&&user.following[viewingPubUser.key];
+  const btn=document.getElementById('pubFollowBtn');
+  btn.innerText=isF?'✓ Following':'+ Follow';
+  btn.style.background=isF?'#64748b':'#2563eb';
+  btn.style.color='#fff';
+}
+
+async function toggleFollowPub(){
+  if(!viewingPubUser)return;
+  if(!user.following)user.following={};
+  const fk=viewingPubUser.key;
+  if(user.following[fk])delete user.following[fk];else user.following[fk]=true;
+  await dbReq("users/"+user.key+"/following","PUT",user.following);
+  localStorage.setItem('bd_u3',JSON.stringify(user));
+  updatePubFollowBtn();renderFollowStrip();
+}
+
+function openChatWithPub(){if(viewingPubUser)openFullChatWithPeer(viewingPubUser)}
+
+// --- MY PROFILE & PEOPLE DIRECTORY ---
+async function loadProfileView(){
+  await refreshBal();
+  document.getElementById('pInfoUser').innerText=user.id;
+  document.getElementById('pInfoGmail').innerText=user.gmail||'-';
+  document.getElementById('pInfoPhone').innerText=user.phone||'-';
+  document.getElementById('pInfoBal').innerText='Ks '+Number(user.bal).toLocaleString();
+  document.getElementById('profBioInp').value=user.bio||'';
+  document.getElementById('profAvatarBox').innerHTML=user.avatar?'<img src="'+user.avatar+'">':'🐉';
+}
+
+async function uploadProfPic(inp){
+  if(!inp.files[0])return;
+  const b64=await compressImg(inp.files[0],280);if(!b64)return alert("ပုံဖတ်မရပါ။");
+  await dbReq("users/"+user.key,"PATCH",{avatar:b64});
+  user.avatar=b64;localStorage.setItem('bd_u3',JSON.stringify(user));
+  document.getElementById('profAvatarBox').innerHTML='<img src="'+b64+'">';
+  updateUserUI();alert("✅ Profile ပုံ ပြောင်းပြီးပါပြီ။");syncUsersAndStrip();
+}
+
+function downloadProfPic(){
+  if(!user.avatar)return alert("Profile ပုံ မတင်ရသေးပါ။");
+  const a=document.createElement('a');a.href=user.avatar;a.download=(user.id.replace('@','')||'profile')+'_avatar.jpg';
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+}
+
+async function saveProfileBio(){
+  const btn=document.getElementById('saveProfBtn');btn.disabled=true;btn.innerText="သိမ်းဆည်းနေပါသည်...";
+  const bio=document.getElementById('profBioInp').value.trim();
+  await dbReq("users/"+user.key,"PATCH",{bio});user.bio=bio;localStorage.setItem('bd_u3',JSON.stringify(user));
+  alert("✅ Profile Bio သိမ်းဆည်းပြီးပါပြီ။");btn.disabled=false;btn.innerText="Profile Bio သိမ်းဆည်းမည်";syncUsersAndStrip();
+}
+
+async function togglePeopleList(){
+  const card=document.getElementById('peopleCard');
+  if(!card.classList.contains('hidden')){card.classList.add('hidden');return}
+  card.classList.remove('hidden');await syncUsersAndStrip();renderPeopleList();
+}
+
+function renderPeopleList(){
+  const box=document.getElementById('peopleListBox');box.innerHTML='';
+  const others=allUsersCache.filter(u=>u.key!==user.key);
+  if(!others.length){box.innerText="တခြားအသုံးပြုသူ မရှိသေးပါ။";return}
+  others.forEach(u=>{
+    const uname=u.tg||u.id||u.key,isF=user.following&&user.following[u.key];
+    const row=document.createElement('div');row.className='h-item';row.style.cssText='display:flex;align-items:center;gap:10px';
+    const av=document.createElement('div');av.className='s-av';av.style.cursor='pointer';av.innerHTML=u.avatar?'<img src="'+u.avatar+'">':'👤';av.onclick=()=>openPublicProfile(u);
+    const info=document.createElement('div');info.style.cssText='flex:1;min-width:0;cursor:pointer';
+    info.innerHTML='<div style="font-weight:bold;color:#1d4ed8">'+uname+'</div><div style="font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+(u.bio||'Bio မရေးထားပါ')+'</div>';
+    info.onclick=()=>openPublicProfile(u);
+    const fBtn=document.createElement('button');fBtn.type='button';fBtn.className='act-btn';
+    fBtn.style.cssText=isF?'background:#64748b;color:#fff;margin:0':'background:#2563eb;color:#fff;margin:0';
+    fBtn.innerText=isF?'Following':'+ Follow';
+    fBtn.onclick=async()=>{
+      if(!user.following)user.following={};
+      if(user.following[u.key])delete user.following[u.key];else user.following[u.key]=true;
+      await dbReq("users/"+user.key+"/following","PUT",user.following);localStorage.setItem('bd_u3',JSON.stringify(user));
+      renderPeopleList();renderFollowStrip();
+    };
+    row.appendChild(av);row.appendChild(info);row.appendChild(fBtn);box.appendChild(row);
+  });
+}
+
+// --- FULL-SCREEN CHATTING ---
+function getChatRoomId(k1,k2){return [k1,k2].sort().join("__")}
+function openFullChatWithPeer(peer){
+  activeChatPeer=peer;activeChatRoom=getChatRoomId(user.key,peer.key);
+  document.getElementById('chatPeerAv').innerHTML=peer.avatar?'<img src="'+peer.avatar+'">':'👤';
+  document.getElementById('chatPeerName').innerText=peer.tg||peer.id||peer.key;
+  document.getElementById('chatPeerBio').innerText=peer.bio||'Bio မရေးထားပါ';
+  document.getElementById('fsChatModal').classList.remove('hidden');loadFullChat(true);
+}
+function closeFullChat(){activeChatRoom=null;activeChatPeer=null;document.getElementById('fsChatModal').classList.add('hidden')}
+function onChatFilePick(){
+  const f=document.getElementById('fsChatFile').files[0],prev=document.getElementById('chatFilePrev');
+  if(!f){prev.classList.add('hidden');return}
+  if(f.size>5*1024*1024){alert("❌ 5MB အောက် ဖိုင်ရွေးပါ။");document.getElementById('fsChatFile').value='';prev.classList.add('hidden');return}
+  prev.innerText="📎 ပို့ရန်ဖိုင်: "+f.name+" ("+Math.round(f.size/1024)+" KB)";prev.classList.remove('hidden');
+}
+async function loadFullChat(scrollForce=false){
+  if(!activeChatRoom)return;
+  try{
+    const d=await dbReq("dm_chats/"+activeChatRoom,"GET"),box=document.getElementById('fsChatBody');
+    const wasBottom=box.scrollHeight-box.scrollTop<=box.clientHeight+70;box.innerHTML='';
+    const msgs=d?Object.values(d).sort((a,b)=>a.ts-b.ts):[];
+    if(!msgs.length){box.innerHTML='<div style="text-align:center;color:var(--muted);font-size:12.5px;margin:auto">စာမရှိသေးပါ။ စတင်နှုတ်ဆက်လိုက်ပါ 👋</div>';return}
+    msgs.forEach(m=>{
+      const isMe=m.fromKey===user.key,row=document.createElement('div');row.className='msg-row '+(isMe?'msg-me':'msg-them');
+      let html='';if(m.text)html+='<div>'+m.text.replace(/</g,'&lt;').replace(/\n/g,'<br>')+'</div>';
+      if(m.fileData){
+        const mime=m.fileType||'';
+        if(mime.startsWith('image/'))html+='<img src="'+m.fileData+'" class="chat-media"><a href="'+m.fileData+'" download="'+(m.fileName||'image.jpg')+'" class="act-btn" style="background:rgba(0,0,0,.45);color:#fff">⬇️ Download ပုံ</a>';
+        else if(mime.startsWith('video/'))html+='<video src="'+m.fileData+'" controls class="chat-media"></video><a href="'+m.fileData+'" download="'+(m.fileName||'video.mp4')+'" class="act-btn" style="background:rgba(0,0,0,.45);color:#fff">⬇️ Download Video</a>';
+        else html+='<div style="background:rgba(0,0,0,.1);padding:7px;border-radius:7px;margin-top:5px">📄 <strong>'+(m.fileName||'File')+'</strong><br><a href="'+m.fileData+'" download="'+(m.fileName||'file')+'" class="act-btn" style="background:#2563eb;color:#fff">⬇️ Download File</a></div>';
+      }
+      html+='<span class="msg-meta">'+(isMe?'သင်':m.fromName)+' • '+new Date(m.ts).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+'</span>';
+      row.innerHTML=html;box.appendChild(row);
+    });
+    if(scrollForce||wasBottom)box.scrollTop=box.scrollHeight;
+  }catch(e){}
+}
+async function sendFullChatMsg(){
+  if(!activeChatRoom)return;
+  const txtInp=document.getElementById('fsChatTxt'),fileInp=document.getElementById('fsChatFile'),btn=document.getElementById('fsSendBtn'),prev=document.getElementById('chatFilePrev');
+  const text=txtInp.value.trim(),file=fileInp.files[0];
+  if(!text&&!file)return alert("စာသား သို့မဟုတ် ဖိုင်ထည့်ပါ။");
+  btn.disabled=true;btn.innerText="...";
+  try{
+    let fileData='',fileName='',fileType='';
+    if(file){fileName=file.name;fileType=file.type||'application/octet-stream';fileData=fileType.startsWith('image/')?await compressImg(file,600):await readFileAsBase64(file)}
+    await dbReq("dm_chats/"+activeChatRoom,"POST",{fromKey:user.key,fromName:user.id,toKey:activeChatPeer.key,text,fileData,fileName,fileType,ts:Date.now()});
+    txtInp.value='';fileInp.value='';prev.classList.add('hidden');await loadFullChat(true);
+  }catch(e){alert("❌ Error: "+e.message)}
+  btn.disabled=false;btn.innerText="ပို့";
+}
+
+// --- PAGE NAVIGATION ---
+function goPage(pid){
+  toggleDrawer(false);
+  ['storePage','walPage','histPage','profPage','pubProfPage','admPage'].forEach(x=>document.getElementById(x).classList.add('hidden'));
+  document.getElementById(pid).classList.remove('hidden');
+  document.querySelectorAll('.d-item').forEach(b=>b.classList.remove('active'));
+  if(pid==='storePage'){document.getElementById('dStore').classList.add('active');syncUsersAndStrip()}
+  if(pid==='walPage'){document.getElementById('dWal').classList.add('active');loadWalletSettings();loadTopHist()}
+  if(pid==='histPage'){document.getElementById('dHist').classList.add('active');loadOrdHist()}
+  if(pid==='profPage'){document.getElementById('dProf').classList.add('active');loadProfileView()}
+  if(pid==='admPage'){document.getElementById('dAdm').classList.add('active');loadAdmin();loadAllUsersForAdmin();renderAdmProds();fillProdDrop();loadWalletSettings()}
+  refreshBal();
+}
+
+// --- BUY PACKAGE (SUPPORTS BOTH FIXED PACKAGES & BOOST CUSTOM QUANTITY) ---
+async function buyPkg(){
+  if(!selPkg)return alert("Service ရွေးပါ။");
+  const p=catalog[curProd],tid=document.getElementById('tId').value.trim(),sid=document.getElementById('sId').value.trim();
+  if(!tid)return alert("ID / Link ထည့်ပါ။");
+  if(p.inputType==='double'&&!sid)return alert("Server ID ထည့်ပါ။");
+
+  let finalPrice=Number(selPkg.price);
+  let orderQty=selPkg.smmQty||1000;
+  let pkgDisplayName=selPkg.name;
+
+  if(selPkg.isBoost){
+    orderQty=parseInt(document.getElementById('boostQtyInp').value)||0;
+    const minQ=selPkg.minQty||100;
+    const maxQ=selPkg.maxQty||100000;
+    if(orderQty<minQ||orderQty>maxQ){
+      return alert("❌ အရေအတွက်သည် အနည်းဆုံး "+minQ.toLocaleString()+" မှ အများဆုံး "+maxQ.toLocaleString()+" အတွင်းသာ ဖြစ်ရပါမည်။");
+    }
+    finalPrice=Math.ceil((orderQty/1000)*Number(selPkg.price));
+    pkgDisplayName=selPkg.name+" ("+orderQty.toLocaleString()+" Qty)";
+  }
+
+  await refreshBal();
+  if(user.bal<finalPrice)return alert("❌ Wallet ငွေ မလုံလောက်ပါ။ (လိုအပ်ငွေ: Ks "+finalPrice.toLocaleString()+")");
+  if(!confirm(pkgDisplayName+"\nကျသင့်ငွေ: Ks "+finalPrice.toLocaleString()+"\nOrder တင်မှာ သေချာပါသလား?"))return;
+
+  const btn=document.getElementById('buyBtn');btn.disabled=true;btn.innerText="Order တင်နေပါသည်...";
+  try{
+    let nb=user.bal-finalPrice;
+    await dbReq("users/"+user.key,"PATCH",{bal:nb,balance:nb});
+    let st='Pending',apiId='',note='Manual';
+    if(selPkg.smmId){
+      const r=await placeAutoSmm(selPkg.smmId,tid,orderQty);
+      if(r.ok){st='Completed';apiId=r.orderId;note='Auto #'+apiId}
+      else{nb+=finalPrice;await dbReq("users/"+user.key,"PATCH",{bal:nb,balance:nb});st='Refunded';note='Auto Refund ('+r.error+')'}
+    }
+    await dbReq("orders","POST",{userKey:user.key,identifier:user.id,category:p.title,package_name:pkgDisplayName,price:finalPrice,target_id:tid,server_id:p.inputType==='double'?sid:'',status:st,apiOrderId:apiId,created_at:Date.now()});
+    await sendEmailAlert("🛒 Order ("+st+"): "+p.title+" - "+pkgDisplayName,{Status:st+" ("+note+")",User:user.id,Package:pkgDisplayName,Price:finalPrice+" MMK",ID:tid+" "+sid,Wallet:nb+" MMK"});
+    await sendTg('sendMessage',{chat_id:CHAT_ID,text:"🛒 ORDER ["+st+"]\nUser: "+user.id+"\nPkg: "+pkgDisplayName+"\nPrice: Ks "+finalPrice.toLocaleString()+"\nID: "+tid+" "+sid+"\n"+note},false);
+    if(st==='Completed')alert("⚡ Auto Top-up အောင်မြင်ပါသည်။");
+    else if(st==='Refunded')alert("⚠️ Error တက်ပါသဖြင့် (Ks "+finalPrice.toLocaleString()+") ကို Wallet ထဲ Auto ပြန်အမ်းပေးလိုက်ပါပြီ။");
+    else alert("✅ Order တင်ပြီးပါပြီ။");
+    document.getElementById('tId').value='';document.getElementById('sId').value='';refreshBal();
+  }catch(e){alert("❌ Error: "+e.message)}
+  btn.disabled=false;btn.innerText="Order တင်မည်";
+}
+
+// --- TOPUP & HISTORIES ---
+async function sendTopup(){
+  const amt=parseInt(document.getElementById('topAmt').value),f=document.getElementById('topFile').files[0];
+  if(!amt||amt<500)return alert("အနည်းဆုံး 500 MMK ထည့်ပါ။");
+  if(!f)return alert("ပြေစာပုံထည့်ပါ။");
+  const btn=document.getElementById('topBtn');btn.disabled=true;btn.innerText="ပေးပို့နေပါသည်...";
+  try{
+    const b64=await compressImg(f,450);
+    await dbReq("topups","POST",{userKey:user.key,identifier:user.id,amount:amt,receiptImage:b64,status:'Pending',created_at:Date.now()});
+    await sendEmailAlert("💳 Top-up: "+amt+" MMK",{User:user.id,Amount:amt+" MMK"});
+    const fd=new FormData();fd.append("chat_id",CHAT_ID);fd.append("photo",f);fd.append("caption","💳 TOP-UP: "+user.id+" ("+amt+" MMK)");
+    await sendTg('sendPhoto',fd,true);
+    alert("✅ တင်ပြပြီးပါပြီ။");document.getElementById('topAmt').value='';document.getElementById('topFile').value='';loadTopHist();
+  }catch(e){alert("❌ Error: "+e.message)}
+  btn.disabled=false;btn.innerText="ငွေဖြည့်ရန် တင်ပြမည်";
+}
+async function loadTopHist(){
+  const c=document.getElementById('topHist');
+  try{const d=await dbReq("topups","GET");if(!d)return c.innerHTML="မရှိသေးပါ။";const arr=Object.values(d).filter(x=>x.userKey===user.key).sort((a,b)=>b.created_at-a.created_at);c.innerHTML=arr.length?arr.map(x=>'<div class="h-item"><div style="display:flex;justify-content:space-between"><strong>+Ks '+Number(x.amount).toLocaleString()+'</strong><span class="st-badge st-'+x.status+'">'+x.status+'</span></div><small style="color:var(--muted)">'+new Date(x.created_at).toLocaleString()+'</small></div>').join(''):"မရှိသေးပါ။"}catch(e){c.innerHTML="Error"}
+}
+async function loadOrdHist(){
+  const c=document.getElementById('ordHist');
+  try{const d=await dbReq("orders","GET");if(!d)return c.innerHTML="မရှိသေးပါ။";const arr=Object.values(d).filter(x=>x.userKey===user.key).sort((a,b)=>b.created_at-a.created_at);c.innerHTML=arr.length?arr.map(x=>'<div class="h-item"><div style="display:flex;justify-content:space-between"><strong>'+x.package_name+' ('+x.category+')</strong><span class="st-badge st-'+x.status+'">'+x.status+'</span></div><div>ID: '+x.target_id+' '+(x.server_id||'')+'</div><small style="color:#1d4ed8">Ks '+Number(x.price).toLocaleString()+(x.status==='Refunded'?' (ငွေပြန်အမ်းပြီး)':'')+'</small></div>').join(''):"မရှိသေးပါ။"}catch(e){c.innerHTML="Error"}
+}
+
+// --- ADMIN PANEL ---
+function selectReqBox(type){
+  activeReqBox=type;document.getElementById('reqHintBox').classList.add('hidden');
+  document.getElementById('boxOrdBtn').classList.toggle('active',type==='order');
+  document.getElementById('boxTopBtn').classList.toggle('active',type==='topup');
+  document.getElementById('ordReqCard').classList.toggle('hidden',type!=='order');
+  document.getElementById('topReqCard').classList.toggle('hidden',type!=='topup');loadAdmin();
+}
+function admTab(t){
+  ['avOrd','avUser','avProd','avPkg','avWal'].forEach(x=>document.getElementById(x).classList.add('hidden'));
+  ['atOrd','atUser','atProd','atPkg','atWal'].forEach(x=>document.getElementById(x).classList.remove('active'));
+  if(t==='ord'){document.getElementById('avOrd').classList.remove('hidden');document.getElementById('atOrd').classList.add('active');loadAdmin()}
+  if(t==='user'){document.getElementById('avUser').classList.remove('hidden');document.getElementById('atUser').classList.add('active');loadAllUsersForAdmin()}
+  if(t==='prod'){document.getElementById('avProd').classList.remove('hidden');document.getElementById('atProd').classList.add('active');renderAdmProds()}
+  if(t==='pkg'){document.getElementById('avPkg').classList.remove('hidden');document.getElementById('atPkg').classList.add('active');fillProdDrop()}
+  if(t==='wal'){document.getElementById('avWal').classList.remove('hidden');document.getElementById('atWal').classList.add('active');loadWalletSettings()}
+}
+async function loadAllUsersForAdmin(){
+  const box=document.getElementById('userSearchResults');box.innerHTML="Loading...";
+  try{const d=await dbReq("users","GET");allUsersCache=d?Object.keys(d).map(k=>({key:k,...d[k]})):[];searchUsers()}catch(e){box.innerHTML="Error"}
+}
+function searchUsers(){
+  const q=(document.getElementById('searchUserInp').value||"").toLowerCase().trim(),box=document.getElementById('userSearchResults');box.innerHTML='';
+  const list=allUsersCache.filter(u=>!q||(u.id&&u.id.toLowerCase().includes(q))||(u.tg&&u.tg.toLowerCase().includes(q))||(u.gmail&&u.gmail.toLowerCase().includes(q))||(u.phone&&u.phone.includes(q)));
+  if(!list.length){box.innerText="User မတွေ့ပါ။";return}
+  list.slice(0,30).forEach(u=>{
+    const un=u.tg||u.id||u.key,bal=u.bal??u.balance??0,pw=u.pw||u.password||'-';
+    const div=document.createElement('div');div.className='h-item';
+    div.innerHTML='<div>👤 <strong>'+un+'</strong> | 💰 <strong style="color:#1d4ed8">Ks '+Number(bal).toLocaleString()+'</strong></div><div style="font-size:11.5px;color:var(--muted)">📧 '+(u.gmail||'-')+' | 📞 '+(u.phone||'-')+'</div><div style="font-size:11.5px;color:#b45309">🔑 Pass: <strong>'+pw+'</strong></div>';
+    const cBtn=document.createElement('button');cBtn.type='button';cBtn.className='act-btn';cBtn.style.cssText='background:#10b981;color:#fff';cBtn.innerText='💬 Chat ဝင်ပြော';cBtn.onclick=()=>openFullChatWithPeer(u);
+    const b1=document.createElement('button');b1.type='button';b1.className='act-btn';b1.style.cssText='background:#2563eb;color:#fff';b1.innerText='+ ငွေထည့်';b1.onclick=()=>adminAdjustBal(u.key,un,bal,1);
+    const b2=document.createElement('button');b2.type='button';b2.className='act-btn';b2.style.cssText='background:var(--danger);color:#fff';b2.innerText='- ငွေနှုတ်';b2.onclick=()=>adminAdjustBal(u.key,un,bal,-1);
+    const b3=document.createElement('button');b3.type='button';b3.className='act-btn';b3.style.cssText='background:#f59e0b;color:#fff';b3.innerText='🔑 Pass ပြင်';b3.onclick=()=>adminResetUserPw(u.key,un,pw);
+    div.appendChild(cBtn);div.appendChild(b1);div.appendChild(b2);div.appendChild(b3);box.appendChild(div);
+  });
+}
+async function adminAdjustBal(uk,un,cur,sign){const amt=parseInt(prompt(un+(sign>0?" ထည့်မည့် ငွေပမာဏ:":" နှုတ်မည့် ငွေပမာဏ:")));if(!amt||amt<=0)return;const nb=Math.max(0,Number(cur)+(amt*sign));await dbReq("users/"+uk,"PATCH",{bal:nb,balance:nb});alert("✅ လက်ကျန်ငွေ: Ks "+nb.toLocaleString());loadAllUsersForAdmin();refreshBal()}
+async function adminResetUserPw(uk,un,old){const np=prompt(un+" အတွက် Password အသစ်:",old);if(!np||!np.trim())return;await dbReq("users/"+uk,"PATCH",{pw:np.trim(),password:np.trim()});alert("✅ Password အသစ်: "+np.trim());loadAllUsersForAdmin()}
+async function loadWalletSettings(){
+  try{const d=await dbReq("settings/walletTopup","GET");if(d)walletCfg={...walletCfg,...d}}catch(e){}
+  applyStoreLogos();
+  document.getElementById('dispPayMethod').innerText=walletCfg.method;document.getElementById('dispPayNum').innerText=walletCfg.phone;document.getElementById('dispPayName').innerText=walletCfg.name;
+  document.getElementById('dispPayRules').innerText=walletCfg.rules+"\n(Username: "+(user?user.id:"")+")";
+  if(document.getElementById('setPayMethod')){document.getElementById('setPayMethod').value=walletCfg.method;document.getElementById('setPayNum').value=walletCfg.phone;document.getElementById('setPayName').value=walletCfg.name;document.getElementById('setPayRules').value=walletCfg.rules}
+}
+async function saveWalletSettings(){
+  const btn=document.getElementById('saveWalSetBtn');btn.disabled=true;
+  walletCfg={...walletCfg,method:document.getElementById('setPayMethod').value.trim()||"KBZPay",phone:document.getElementById('setPayNum').value.trim()||"09696592361",name:document.getElementById('setPayName').value.trim()||"Htoo Ko Ko",rules:document.getElementById('setPayRules').value.trim()};
+  await dbReq("settings/walletTopup","PUT",walletCfg);loadWalletSettings();alert("✅ သိမ်းပြီးပါပြီ။");btn.disabled=false;
+}
+function copyNum(){navigator.clipboard.writeText(walletCfg.phone);alert("Copy: "+walletCfg.phone)}
+
+async function createProd(){
+  const title=document.getElementById('npTitle').value.trim();if(!title)return alert("နာမည်ထည့်ပါ။");
+  const btn=document.getElementById('cpBtn');btn.disabled=true;btn.innerText="တင်နေပါသည်...";
+  const img=await compressImg(document.getElementById('npImg').files[0],200);
+  await dbReq("catalog/PROD_"+Date.now(),"PUT",{order:Object.keys(catalog).length+1,title,subtitle:document.getElementById('npSub').value.trim(),icon:document.getElementById('npIcon').value.trim()||'🎮',image:img,inputType:document.getElementById('npType').value,idLabel:document.getElementById('npLbl').value.trim()||'ID',packages:[]});
+  alert("✅ ဖန်တီးပြီးပါပြီ။");document.getElementById('npTitle').value='';document.getElementById('npImg').value='';btn.disabled=false;btn.innerText="Category အသစ် တင်မည်";loadCat();
+}
+
+function renderAdmProds(){
+  const box=document.getElementById('admProdList');box.innerHTML='';
+  Object.keys(catalog).forEach(k=>{
+    const p=catalog[k],div=document.createElement('div');div.className='h-item';div.style.cssText='display:flex;justify-content:space-between;align-items:center';
+    const left=document.createElement('div');left.style.cssText='display:flex;align-items:center;gap:8px';
+    left.innerHTML=catBadgeHtml(p)+'<strong>'+p.title+'</strong>';
+
+    const right=document.createElement('div');
+    const lbl=document.createElement('label');lbl.className='act-btn';lbl.style.cssText='background:#2563eb;color:#fff;margin:0 4px 0 0';lbl.innerText='🖼️ ပုံပြောင်း';
+    const inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.style.display='none';inp.onchange=()=>updPhoto(k,inp);
+    lbl.appendChild(inp);
+
+    const db=document.createElement('button');db.type='button';db.className='act-btn';db.style.cssText='background:var(--danger);color:#fff;margin:0';db.innerText='ဖျက်';db.onclick=()=>delProd(k);
+    right.appendChild(lbl);right.appendChild(db);
+    div.appendChild(left);div.appendChild(right);box.appendChild(div);
+  });
+}
+
+async function updPhoto(k,inp){
+  if(!inp.files[0])return;
+  const b=await compressImg(inp.files[0],200);
+  if(!b)return alert("ပုံဖတ်မရပါ။");
+  await dbReq("catalog/"+k,"PATCH",{image:b});
+  alert("✅ Category Logo ပုံ ပြောင်းပြီးပါပြီ။");
+  loadCat();
+}
+
+async function delProd(k){if(confirm("ဖျက်မှာ သေချာပါသလား?")){await dbReq("catalog/"+k,"DELETE");loadCat()}}
+function fillProdDrop(){const s=document.getElementById('pkgProdSel'),v=s.value;s.innerHTML=Object.keys(catalog).map(k=>'<option value="'+k+'">'+catalog[k].title+'</option>').join('');if(v&&catalog[v])s.value=v;renderAdmPkgs()}
+
+function togglePkgModeForm(){
+  const isB=document.getElementById('npMode').value==='boost';
+  document.getElementById('boostMinMaxForm').classList.toggle('hidden',!isB);
+  document.getElementById('fixedQtyGrp').classList.toggle('hidden',isB);
+  document.getElementById('npPriceLbl').innerText=isB?'1K (1,000) လျှင် ကျသင့်စျေးနှုန်း (MMK)':'စျေးနှုန်း (MMK)';
+}
+
+function renderAdmPkgs(){
+  const k=document.getElementById('pkgProdSel').value;if(!k||!catalog[k])return;const box=document.getElementById('admPkgList');box.innerHTML='';
+  (catalog[k].packages?Object.entries(catalog[k].packages):[]).forEach(([i,p])=>{
+    const div=document.createElement('div');div.className='h-item';div.style.cssText='display:flex;justify-content:space-between;align-items:center';
+    const boostTag=p.isBoost?(' <small style="color:#059669">[Boost Min:'+p.minQty+' / Max:'+p.maxQty+']</small>'):'';
+    const priceTxt=p.isBoost?('1K = Ks '+Number(p.price).toLocaleString()):('Ks '+Number(p.price).toLocaleString());
+    div.innerHTML='<div><strong>'+p.name+'</strong>'+(p.smmId?' <small style="color:#b45309">[ID:'+p.smmId+']</small>':'')+boostTag+'<br><span style="color:#1d4ed8">'+priceTxt+'</span></div>';
+    const r=document.createElement('div');
+    const eb=document.createElement('button');eb.type='button';eb.className='act-btn';eb.style.cssText='background:#f59e0b;color:#fff';eb.innerText='ပြင်';eb.onclick=()=>editPrc(k,i,p);
+    const db=document.createElement('button');db.type='button';db.className='act-btn';db.style.cssText='background:var(--danger);color:#fff';db.innerText='ဖျက်';db.onclick=()=>delPkg(k,i);
+    r.appendChild(eb);r.appendChild(db);div.appendChild(r);box.appendChild(div);
+  });
+}
+
+async function addPkg(){
+  const k=document.getElementById('pkgProdSel').value;
+  const isB=document.getElementById('npMode').value==='boost';
+  const name=document.getElementById('npName').value.trim();
+  const price=parseInt(document.getElementById('npPrice').value);
+  const sid=parseInt(document.getElementById('npSmmId').value);
+  const sq=parseInt(document.getElementById('npSmmQty').value);
+  if(!name||!price)return alert("နာမည်နှင့် စျေးနှုန်းထည့်ပါ။");
+
+  const arr=catalog[k].packages?Object.values(catalog[k].packages):[];
+  const obj={name,price};
+  if(isB){
+    obj.isBoost=true;
+    obj.minQty=parseInt(document.getElementById('npMinQty').value)||100;
+    obj.maxQty=parseInt(document.getElementById('npMaxQty').value)||100000;
+  }else if(sid>0){
+    obj.smmQty=sq>0?sq:1000;
+  }
+  if(sid>0)obj.smmId=sid;
+
+  arr.push(obj);
+  await dbReq("catalog/"+k+"/packages","PUT",arr);
+  alert("✅ ထည့်ပြီးပါပြီ။");
+  document.getElementById('npName').value='';document.getElementById('npPrice').value='';document.getElementById('npSmmId').value='';document.getElementById('npSmmQty').value='';
+  loadCat();
+}
+
+async function editPrc(k,i,pkg){
+  const np=parseInt(prompt(pkg.isBoost?"1K စျေးနှုန်းအသစ် (MMK):":"စျေးနှုန်းအသစ် (MMK):",pkg.price));
+  if(!np||np<=0)return;
+  const patch={price:np};
+  if(pkg.isBoost){
+    const nMin=parseInt(prompt("အနည်းဆုံး (Min Qty):",pkg.minQty||100));
+    const nMax=parseInt(prompt("အများဆုံး (Max Qty):",pkg.maxQty||100000));
+    if(nMin>0)patch.minQty=nMin;
+    if(nMax>=nMin)patch.maxQty=nMax;
+  }
+  await dbReq("catalog/"+k+"/packages/"+i,"PATCH",patch);
+  loadCat();
+}
+
+async function delPkg(k,i){if(confirm("ဖျက်မှာ သေချာပါသလား?")){const arr=Object.values(catalog[k].packages);arr.splice(Number(i),1);await dbReq("catalog/"+k+"/packages","PUT",arr);loadCat()}}
+
+async function loadAdmin(){
+  if(!checkUserAdmin(user))return;
+  try{
+    const td=await dbReq("topups","GET"),tb=document.getElementById('admTopList');tb.innerHTML='';
+    let tArr=td?Object.keys(td).map(k=>({id:k,...td[k]})).sort((a,b)=>b.created_at-a.created_at):[];
+    document.getElementById('topPendingBadge').innerText='Pending: '+tArr.filter(x=>x.status==='Pending').length;
+    if(!tArr.length)tb.innerText="Topup Request မရှိသေးပါ။";
+    tArr.slice(0,25).forEach(t=>{
+      const div=document.createElement('div');div.className='h-item';
+      div.innerHTML='<div>👤 <strong>'+t.identifier+'</strong> | 💵 <strong>Ks '+Number(t.amount).toLocaleString()+'</strong></div><div>Status: <span class="st-badge st-'+t.status+'">'+t.status+'</span></div>'+(t.receiptImage?'<img src="'+t.receiptImage+'" class="receipt-img">':'');
+      if(t.status==='Pending'){
+        const r=document.createElement('div');
+        const ab=document.createElement('button');ab.type='button';ab.className='act-btn';ab.style.cssText='background:#2563eb;color:#fff';ab.innerText='Approve';ab.onclick=()=>appTop(t.id,t.userKey,t.amount);
+        const rb=document.createElement('button');rb.type='button';rb.className='act-btn';rb.style.cssText='background:var(--danger);color:#fff';rb.innerText='Reject';rb.onclick=()=>rejTop(t.id);
+        r.appendChild(ab);r.appendChild(rb);div.appendChild(r);
+      }
+      tb.appendChild(div);
+    });
+    const od=await dbReq("orders","GET"),ob=document.getElementById('admOrdList');ob.innerHTML='';
+    let oArr=od?Object.keys(od).map(k=>({id:k,...od[k]})).sort((a,b)=>b.created_at-a.created_at):[];
+    document.getElementById('ordPendingBadge').innerText='Pending: '+oArr.filter(x=>x.status==='Pending').length;
+    if(!oArr.length)ob.innerText="Order Request မရှိသေးပါ။";
+    oArr.slice(0,25).forEach(o=>{
+      const div=document.createElement('div');div.className='h-item';
+      div.innerHTML='<div>👤 <strong>'+o.identifier+'</strong> | 📦 <strong>'+o.package_name+'</strong> ('+o.category+')'+(o.apiOrderId?' <small style="color:#1d4ed8">[DP #'+o.apiOrderId+']</small>':'')+'</div><div>ID: '+o.target_id+' '+(o.server_id||'')+'</div><div>Status: <span class="st-badge st-'+o.status+'">'+o.status+'</span></div>';
+      if(o.status==='Pending'){
+        const r=document.createElement('div');
+        const cb=document.createElement('button');cb.type='button';cb.className='act-btn';cb.style.cssText='background:#2563eb;color:#fff';cb.innerText='Completed';cb.onclick=()=>doneOrd(o.id);
+        const fb=document.createElement('button');fb.type='button';fb.className='act-btn';fb.style.cssText='background:var(--danger);color:#fff';fb.innerText='Refund & Cancel';fb.onclick=()=>refundOrd(o.id,o.userKey,o.price);
+        r.appendChild(cb);r.appendChild(fb);div.appendChild(r);
+      }
+      ob.appendChild(div);
+    });
+  }catch(e){}
+}
+async function appTop(tid,uk,amt){if(!confirm("Ks "+Number(amt).toLocaleString()+" ထည့်ပေးမှာ သေချာပါသလား?"))return;const u=await dbReq("users/"+uk,"GET");if(u){const nb=(u.bal??u.balance??0)+amt;await dbReq("users/"+uk,"PATCH",{bal:nb,balance:nb});await dbReq("topups/"+tid,"PATCH",{status:'Approved'});alert("✅ ထည့်ပေးပြီးပါပြီ။");loadAdmin()}}
+async function rejTop(tid){await dbReq("topups/"+tid,"PATCH",{status:'Rejected'});loadAdmin()}
+async function doneOrd(oid){await dbReq("orders/"+oid,"PATCH",{status:'Completed'});loadAdmin()}
+async function refundOrd(oid,uk,price){if(!confirm("Ks "+Number(price).toLocaleString()+" ပြန်အမ်းမှာ သေချာပါသလား?"))return;const u=await dbReq("users/"+uk,"GET");if(u){const nb=(u.bal??u.balance??0)+Number(price);await dbReq("users/"+uk,"PATCH",{bal:nb,balance:nb})}await dbReq("orders/"+oid,"PATCH",{status:'Refunded'});alert("✅ ငွေပြန်အမ်းပြီးပါပြီ။");loadAdmin()}
+
+setInterval(()=>{if(user&&activeChatRoom&&!document.getElementById('fsChatModal').classList.contains('hidden'))loadFullChat(false)},4000);
+window.onload=async()=>{await loadWalletSettings();const s=localStorage.getItem('bd_u3')||localStorage.getItem('bd_u2');if(s)onLogin(JSON.parse(s))};
+</script>
+</body>
+</html>
+
